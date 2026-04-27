@@ -100,7 +100,57 @@ if (!function_exists('ipk_badge')) {
             $status = 'Cukup';
         }
         
-        return "<span class='badge {$badge_class} fs-6'>" 
+        return "<span class='badge {$badge_class} fs-6'>"
             . esc($status) . "</span>";
+    }
+}
+
+if (!function_exists('inisial_nama')) {
+    /** 
+     * Mengambil inisial dari nama lengkap.
+     * Contoh: 'Budi Santoso' => 'BS'
+     * @param string $namaLengkap
+     * @return string
+     */
+    function inisial_nama(string $namaLengkap): string
+    {
+        $namaLengkap = trim($namaLengkap);
+        if ($namaLengkap === '') {
+            return '';
+        }
+
+        $kata = preg_split('/\s+/', $namaLengkap, -1, PREG_SPLIT_NO_EMPTY);
+        if (count($kata) === 1) {
+            return strtoupper(substr($kata[0], 0, 1));
+        }
+
+        $awal = strtoupper(substr($kata[0], 0, 1));
+        $akhir = strtoupper(substr($kata[count($kata) - 1], 0, 1));
+
+        return $awal . $akhir;
+    }
+}
+
+if (!function_exists('avatar_url')) {
+    /**
+     * Menghasilkan URL avatar dari ui-avatars.com berdasarkan nama.
+     * @param string $nama
+     * @param string $background
+     * @param string $color
+     * @param bool $rounded
+     * @param int $size
+     * @return string
+     */
+    function avatar_url(string $nama, string $background = '667eea', string $color = 'ffffff', bool $rounded = true, int $size = 128): string
+    {
+        $query = http_build_query([
+            'name' => $nama,
+            'background' => $background,
+            'color' => $color,
+            'rounded' => $rounded ? 'true' : 'false',
+            'size' => $size,
+        ]);
+
+        return 'https://ui-avatars.com/api/?' . $query;
     }
 }

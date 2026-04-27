@@ -170,6 +170,11 @@
                 <h5 class="mb-0"><i class="bi bi-person-fill"></i> Data Pribadi</h5>
             </div>
             <div class="card-body p-0">
+                <div class="p-3 text-center">
+                    <img src="<?= esc(avatar_url($profile['nama_lengkap'])) ?>" alt="<?= esc($profile['nama_lengkap']) ?>" class="rounded-circle mb-3" width="120" height="120">
+                    <div class="h5 mb-1"><?= esc($profile['nama_lengkap']) ?></div>
+                    <div class="text-muted mb-4">Inisial: <?= esc(inisial_nama($profile['nama_lengkap'])) ?></div>
+                </div>
                 <div class="p-3">
                     <div class="profile-field">
                         <span class="profile-label">NPM</span>
