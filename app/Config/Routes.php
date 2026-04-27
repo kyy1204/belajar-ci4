@@ -9,6 +9,9 @@ use CodeIgniter\Router\RouteCollection;
 // Route default (halaman beranda) 
 $routes->get('/', 'Beranda::index');
 
+// Route controller Demo 
+$routes->get('demo', 'Demo::index');
+
 // Route halaman tentang 
 $routes->get('tentang', 'Beranda::tentang');
 
