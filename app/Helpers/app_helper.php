@@ -79,3 +79,28 @@ if (!function_exists('status_badge')) {
         return "<span class='badge bg-{$warna}'>" . ucfirst($status) . "</span>";
     }
 }
+
+if (!function_exists('ipk_badge')) {
+    /** 
+     * Menghasilkan HTML badge Bootstrap untuk IPK dengan warna berbeda 
+     * Hijau (>= 3.5), Kuning (>= 3.0), Merah (< 3.0) 
+     * @param float $ipk Nilai IPK 
+     * @return string HTML badge 
+     */
+    function ipk_badge(float $ipk): string
+    {
+        if ($ipk >= 3.5) {
+            $badge_class = 'bg-success';
+            $status = 'Sangat Memuaskan';
+        } elseif ($ipk >= 3.0) {
+            $badge_class = 'bg-warning';
+            $status = 'Memuaskan';
+        } else {
+            $badge_class = 'bg-danger';
+            $status = 'Cukup';
+        }
+        
+        return "<span class='badge {$badge_class} fs-6'>" 
+            . esc($status) . "</span>";
+    }
+}

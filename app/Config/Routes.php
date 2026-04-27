@@ -29,3 +29,6 @@ $routes->get('akademik/matkul', 'Akademik::matkul');
 
 // Halaman nilai dengan parameter NIM
 $routes->get('akademik/nilai/(:any)', 'Akademik::nilai/$1');
+
+// Route profil mahasiswa
+$routes->get('profil', 'Profil::index');
