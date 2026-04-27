@@ -32,3 +32,6 @@ $routes->get('akademik/nilai/(:any)', 'Akademik::nilai/$1');
 
 // Route profil mahasiswa
 $routes->get('profil', 'Profil::index');
+
+// Route galeri
+$routes->get('galeri', 'Galeri::index');
