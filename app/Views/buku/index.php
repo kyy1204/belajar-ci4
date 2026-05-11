@@ -1,3 +1,12 @@
+<?php
+
+/**
+ * @var int $total
+ * @var string $keyword
+ * @var array<array{id: int, kode_buku: string, judul: string, penulis: string, penerbit: ?string, tahun: ?string, isbn: ?string, deskripsi: ?string, stok: int, kategori_id: ?int, nama_kategori: ?string, created_at: ?string, updated_at: ?string}> $buku
+ * @var \CodeIgniter\Pager\Pager $pager
+ */
+?>
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 
@@ -67,8 +76,7 @@
                         <td><?= esc($b['penulis']) ?></td>
                         <td>
                             <?php if ($b['nama_kategori']): ?>
-                                <span class='badge bg-info'><?=
-                                                            esc($b['nama_kategori']) ?></span>
+                                <span class='badge bg-info'><?= esc($b['nama_kategori']) ?></span>
                             <?php else: ?>
                                 <span class='text-muted'>-</span>
                             <?php endif; ?>

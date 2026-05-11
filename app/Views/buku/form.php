@@ -1,3 +1,11 @@
+<?php
+
+/**
+ * @var string $title
+ * @var ?array{id: int, kode_buku: string, judul: string, penulis: string, penerbit: ?string, tahun: ?string, isbn: ?string, deskripsi: ?string, stok: int, kategori_id: ?int, created_at: ?string, updated_at: ?string} $buku
+ * @var array<int|string, string> $kategori
+ */
+?>
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 
@@ -17,7 +25,7 @@
                 <!-- Error dari session -->
                 <?php if (session()->getFlashdata('error')): ?>
                     <div class='alert alert-danger'>
-                        <?= esc(session()->getFlashdata('error')) ?>
+                        <?= esc((string)session()->getFlashdata('error')) ?>
                     </div>
                 <?php endif; ?>
 
