@@ -4,69 +4,67 @@ namespace App\Controllers;
 
 class Galeri extends BaseController
 {
-    /**
-     * Halaman galeri dengan daftar gambar
-     */
     public function index(): string
     {
-        // Data galeri
-        $dataGaleri = [
+        helper('app');
+
+        $kategori = $this->request->getGet('kategori');
+
+        $galeri = [
+
             [
-                'judul' => 'Pemandangan Gunung',
-                'url_gambar' => 'https://via.placeholder.com/300x200?text=Gambar+1',
-                'deskripsi' => 'Pemandangan indah gunung yang hijau dengan awan putih di sekitarnya. Tempat ini sangat cocok untuk hiking dan menikmati udara segar.',
+                'judul' => 'Gunung',
+                'url_gambar' => 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400',
+                'deskripsi' => 'Pemandangan gunung yang indah dan sejuk.',
                 'kategori' => 'alam'
             ],
+
             [
-                'judul' => 'Kota Modern',
-                'url_gambar' => 'https://via.placeholder.com/300x200?text=Gambar+2',
-                'deskripsi' => 'Gedung-gedung tinggi di pusat kota yang sibuk dengan lalu lintas. Simbol kemajuan teknologi dan urbanisasi.',
-                'kategori' => 'kota'
-            ],
-            [
-                'judul' => 'Hewan Liar',
-                'url_gambar' => 'https://via.placeholder.com/300x200?text=Gambar+3',
-                'deskripsi' => 'Singa yang sedang beristirahat di padang rumput Afrika. Hewan ini merupakan raja hutan dengan kekuatan luar biasa.',
-                'kategori' => 'hewan'
-            ],
-            [
-                'judul' => 'Pantai Tropis',
-                'url_gambar' => 'https://via.placeholder.com/300x200?text=Gambar+4',
-                'deskripsi' => 'Pantai dengan pasir putih dan air laut biru jernih. Tempat ideal untuk berlibur dan bersantai.',
+                'judul' => 'Pantai',
+                'url_gambar' => 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400',
+                'deskripsi' => 'Pantai dengan pasir putih dan ombak tenang.',
                 'kategori' => 'alam'
             ],
+
             [
-                'judul' => 'Arsitektur Kuno',
-                'url_gambar' => 'https://via.placeholder.com/300x200?text=Gambar+5',
-                'deskripsi' => 'Bangunan bersejarah dengan desain klasik yang masih berdiri kokoh. Saksi bisu peradaban masa lalu.',
-                'kategori' => 'kota'
+                'judul' => 'Laptop',
+                'url_gambar' => 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400',
+                'deskripsi' => 'Laptop modern untuk bekerja dan belajar.',
+                'kategori' => 'teknologi'
             ],
+
             [
-                'judul' => 'Burung Eksotis',
-                'url_gambar' => 'https://via.placeholder.com/300x200?text=Gambar+6',
-                'deskripsi' => 'Burung dengan bulu berwarna-warni yang indah. Spesies langka yang hidup di hutan tropis.',
+                'judul' => 'Keyboard',
+                'url_gambar' => 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=400',
+                'deskripsi' => 'Keyboard mekanik gaming RGB.',
+                'kategori' => 'teknologi'
+            ],
+
+            [
+                'judul' => 'Kucing',
+                'url_gambar' => 'https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=400',
+                'deskripsi' => 'Kucing lucu dan menggemaskan.',
                 'kategori' => 'hewan'
             ],
+
+            [
+                'judul' => 'Burung',
+                'url_gambar' => 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=400',
+                'deskripsi' => 'Burung terbang bebas di langit.',
+                'kategori' => 'hewan'
+            ]
+
         ];
 
-        // Ambil parameter kategori dari URL
-        $kategoriAktif = $this->request->getGet('kategori');
-
-        // Filter data berdasarkan kategori jika ada
-        if ($kategoriAktif) {
-            $dataGaleri = array_filter($dataGaleri, function($item) use ($kategoriAktif) {
-                return $item['kategori'] === $kategoriAktif;
+        if ($kategori) {
+            $galeri = array_filter($galeri, function ($g) use ($kategori) {
+                return $g['kategori'] == $kategori;
             });
         }
 
-        // Ambil daftar kategori unik
-        $kategoriList = array_unique(array_column($dataGaleri, 'kategori'));
-
         $data = [
-            'title' => 'Galeri Gambar',
-            'galeri' => $dataGaleri,
-            'kategori_aktif' => $kategoriAktif,
-            'kategori_list' => $kategoriList,
+            'title' => 'Galeri',
+            'galeri' => $galeri
         ];
 
         return view('galeri/index', $data);
