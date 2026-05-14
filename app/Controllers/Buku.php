@@ -140,6 +140,46 @@ dihapus.");
     }
 
     // ────────────────────────────────────── 
+    // EXPORT CSV 
+    // ────────────────────────────────────── 
+    public function ekspor()
+    {
+        $buku = $this->bukuModel
+            ->select('buku.*, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->findAll();
+
+        $output = fopen('php://memory', 'w');
+
+        fputcsv($output, ['No', 'Kode', 'Judul', 'Penulis', 'Penerbit', 'Tahun', 'Stok', 'Kategori']);
+
+        $no = 1;
+        foreach ($buku as $b) {
+            fputcsv($output, [
+                $no++,
+                $b['kode_buku'],
+                $b['judul'],
+                $b['penulis'],
+                $b['penerbit'],
+                $b['tahun'],
+                $b['stok'],
+                $b['nama_kategori'] ?? '-'
+            ]);
+        }
+
+        rewind($output);
+        $csvData = stream_get_contents($output);
+        fclose($output);
+
+        $tanggal = date('Y-m-d');
+        $namaFile = "buku-export-{$tanggal}.csv";
+
+        return $this->response->setContentType('text/csv')
+            ->setHeader('Content-Disposition', 'attachment; filename="' . $namaFile . '"')
+            ->setBody($csvData);
+    }
+
+    // ────────────────────────────────────── 
     // PRIVATE HELPER - Kumpulkan data dari form 
     // ────────────────────────────────────── 
     private function ambilDataForm(): array
