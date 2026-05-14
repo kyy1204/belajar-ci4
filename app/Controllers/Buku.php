@@ -134,9 +134,54 @@ diperbarui.");
         }
 
         $this->bukuModel->delete($id);
-        session()->setFlashdata('sukses', "Buku '{$buku['judul']}' berhasil 
-dihapus.");
+        session()->setFlashdata('sukses', "Buku '{$buku['judul']}' berhasil dihapus.");
         return redirect()->to('/buku');
+    }
+
+    // ────────────────────────────────────── 
+    // READ - Statistik Buku
+    // ────────────────────────────────────── 
+    public function statistik(): string
+    {
+        // 1. Total buku
+        $totalBuku = $this->bukuModel->countAllResults();
+        
+        // 2. Total stok & rata-rata
+        $stokRow = $this->bukuModel->selectSum('stok')->first();
+        $totalStok = $stokRow ? (int)$stokRow['stok'] : 0;
+        $rataStok = $totalBuku > 0 ? $totalStok / $totalBuku : 0;
+
+        // 3. Distribusi per kategori
+        $distribusiKategori = $this->kategoriModel
+            ->select('kategori.nama AS nama_kategori, COUNT(buku.id) AS jumlah_buku, SUM(buku.stok) AS total_stok')
+            ->join('buku', 'buku.kategori_id = kategori.id', 'left')
+            ->groupBy('kategori.id, kategori.nama')
+            ->findAll();
+
+        // 4. Top 5 stok terbanyak
+        $topStok = $this->bukuModel
+            ->select('buku.*, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->orderBy('stok', 'DESC')
+            ->limit(5)
+            ->findAll();
+
+        // 5. Buku stok 0
+        $stokHabis = $this->bukuModel
+            ->select('buku.*, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->where('stok', 0)
+            ->findAll();
+
+        return view('buku/statistik', [
+            'title' => 'Statistik Buku',
+            'totalBuku' => $totalBuku,
+            'totalStok' => $totalStok,
+            'rataStok' => $rataStok,
+            'distribusiKategori' => $distribusiKategori,
+            'topStok' => $topStok,
+            'stokHabis' => $stokHabis,
+        ]);
     }
 
     // ────────────────────────────────────── 
