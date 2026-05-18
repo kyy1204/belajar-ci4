@@ -57,6 +57,18 @@
                             <i class="bi bi-info-circle"></i> Tentang
                         </a>
                     </li>
+
+                    <?php if (session()->get('role') === 'admin'): ?>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle <?= str_contains(current_url(), '/admin') ? 'active' : '' ?>" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-gear"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="<?= base_url('admin') ?>"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                                <li><a class="dropdown-item" href="<?= base_url('admin/pengguna') ?>"><i class="bi bi-people"></i> Manajemen Pengguna</a></li>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
                 </ul>
 
                 <!-- Auth -->
