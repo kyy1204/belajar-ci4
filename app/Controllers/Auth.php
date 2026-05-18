@@ -97,7 +97,7 @@ class Auth extends BaseController
         if ($role === 'admin') { 
             return redirect()->to('/admin');          // beranda admin 
         } elseif ($role === 'petugas') { 
-            return redirect()->to('/petugas');        // beranda petugas 
+            return redirect()->to('/buku');        // arahkan petugas ke kelola buku 
         } else { 
             // Redirect ke halaman yang semula ingin diakses, atau beranda umum 
             $redirect = session()->getFlashdata('redirect_after_login') ?? '/'; 
