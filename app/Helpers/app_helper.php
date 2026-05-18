@@ -99,7 +99,7 @@ if (!function_exists('ipk_badge')) {
             $badge_class = 'bg-danger';
             $status = 'Cukup';
         }
-        
+
         return "<span class='badge {$badge_class} fs-6'>"
             . esc($status) . "</span>";
     }
@@ -152,5 +152,30 @@ if (!function_exists('avatar_url')) {
         ]);
 
         return 'https://ui-avatars.com/api/?' . $query;
+    }
+}
+
+if (!function_exists('flatten_errors')) {
+    /**
+     * Flatten validation errors array menjadi array of strings.
+     * Menangani struktur error yang kompleks dari validator.
+     * @param array<string, array|string> $errors
+     * @return array<string>
+     */
+    function flatten_errors(array $errors): array
+    {
+        $result = [];
+        foreach ($errors as $field => $error) {
+            if (is_array($error)) {
+                foreach ($error as $value) {
+                    if (is_string($value)) {
+                        $result[] = $value;
+                    }
+                }
+            } elseif (is_string($error)) {
+                $result[] = $error;
+            }
+        }
+        return $result;
     }
 }

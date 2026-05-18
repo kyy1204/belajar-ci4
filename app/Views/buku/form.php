@@ -9,7 +9,11 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 
-<?php $isEdit = !is_null($buku); ?>
+<?php
+$isEdit = !is_null($buku);
+// Ambil errors dari session flashdata 
+$errors = session()->getFlashdata('errors') ?? [];
+?>
 
 <div class='row justify-content-center'>
     <div class='col-md-9'>
@@ -22,10 +26,19 @@
             </div>
             <div class='card-body'>
 
-                <!-- Error dari session -->
-                <?php if (session()->getFlashdata('error')): ?>
+                <!-- Blok Error Validasi -->
+                <?php $errorList = flatten_errors($errors); ?>
+                <?php if (!empty($errorList)): ?>
                     <div class='alert alert-danger'>
-                        <?= esc((string)session()->getFlashdata('error')) ?>
+                        <h6 class='alert-heading'>
+                            <i class='bi bi-exclamation-triangle-fill'></i>
+                            Terdapat <?= count($errorList) ?> kesalahan:
+                        </h6>
+                        <ul class='mb-0 ps-3'>
+                            <?php foreach ($errorList as $msg): ?>
+                                <li><?= esc($msg) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
                     </div>
                 <?php endif; ?>
 

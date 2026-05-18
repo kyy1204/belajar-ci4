@@ -64,7 +64,7 @@
                     <?php if (session()->get('logged_in')): ?>
                         <span class="navbar-text me-3 text-light">
                             <i class="bi bi-person-circle"></i>
-                            <?= esc(session()->get('nama')) ?>
+                            <?= esc((string)session()->get('nama')) ?>
                         </span>
 
                         <a class="btn btn-outline-light btn-sm" href="<?= base_url('logout') ?>">
@@ -94,12 +94,12 @@
                         <?php foreach ($breadcrumb as $index => $crumb): ?>
                             <?php if ($index === array_key_last($breadcrumb)): ?>
                                 <li class="breadcrumb-item active">
-                                    <?= esc($crumb['label']) ?>
+                                    <?= esc((string)$crumb['label']) ?>
                                 </li>
                             <?php else: ?>
                                 <li class="breadcrumb-item">
-                                    <a href="<?= esc($crumb['url']) ?>">
-                                        <?= esc($crumb['label']) ?>
+                                    <a href="<?= esc((string)$crumb['url']) ?>">
+                                        <?= esc((string)$crumb['label']) ?>
                                     </a>
                                 </li>
                             <?php endif; ?>
@@ -117,7 +117,7 @@
         <?php if (session()->getFlashdata('sukses')): ?>
             <div class="alert alert-success alert-dismissible fade show">
                 <i class="bi bi-check-circle-fill me-2"></i>
-                <?= esc(session()->getFlashdata('sukses')) ?>
+                <?= esc((string)session()->getFlashdata('sukses')) ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         <?php endif; ?>
@@ -125,7 +125,7 @@
         <?php if (session()->getFlashdata('error')): ?>
             <div class="alert alert-danger alert-dismissible fade show">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                <?= esc(session()->getFlashdata('error')) ?>
+                <?= esc((string)session()->getFlashdata('error')) ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         <?php endif; ?>
@@ -133,7 +133,7 @@
         <?php if (session()->getFlashdata('info')): ?>
             <div class="alert alert-info alert-dismissible fade show">
                 <i class="bi bi-info-circle-fill me-2"></i>
-                <?= esc(session()->getFlashdata('info')) ?>
+                <?= esc((string)session()->getFlashdata('info')) ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         <?php endif; ?>
