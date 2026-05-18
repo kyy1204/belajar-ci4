@@ -58,6 +58,10 @@ $routes->get('logout',           'Auth::logout');
 // ═══════════════════════════════════════════ 
 $routes->group('', ['filter' => 'auth'], function ($routes) { 
   
+    // Ganti Password
+    $routes->get('akun/ganti-password', 'Auth::gantiPassword');
+    $routes->post('akun/proses-ganti-password', 'Auth::prosesGantiPassword');
+    
     // Buku - READ boleh semua yang sudah login 
     $routes->get('buku',               'Buku::index'); 
     $routes->get('buku/detail/(:num)', 'Buku::detail/$1');

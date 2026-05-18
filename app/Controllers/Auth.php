@@ -144,4 +144,54 @@ class Auth extends BaseController
         session()->setFlashdata('sukses', 'Akun berhasil dibuat! Silakan login.');
         return redirect()->to('/login');
     }
+
+    /** Halaman ganti password. */
+    public function gantiPassword()
+    {
+        return view('auth/ganti_password', ['title' => 'Ganti Password']);
+    }
+
+    /** Proses ganti password. */
+    public function prosesGantiPassword()
+    {
+        $rules = [
+            'password_lama' => [
+                'label' => 'Password Lama',
+                'rules' => 'required',
+            ],
+            'password_baru' => [
+                'label' => 'Password Baru',
+                'rules' => 'required|min_length[8]',
+                'errors' => ['min_length' => 'Password baru minimal {param} karakter.'],
+            ],
+            'konfirmasi' => [
+                'label' => 'Konfirmasi Password Baru',
+                'rules' => 'required|matches[password_baru]',
+                'errors' => ['matches' => 'Konfirmasi password tidak cocok dengan password baru.'],
+            ],
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()
+                ->with('errors', $this->validator->getErrors());
+        }
+
+        $userId = session()->get('user_id');
+        $user = $this->userModel->find($userId);
+
+        $passwordLama = (string) $this->request->getPost('password_lama');
+        $passwordBaru = (string) $this->request->getPost('password_baru');
+
+        if (!password_verify($passwordLama, $user['password'])) {
+            session()->setFlashdata('error', 'Password lama tidak sesuai.');
+            return redirect()->back();
+        }
+
+        $this->userModel->update($userId, [
+            'password' => password_hash($passwordBaru, PASSWORD_DEFAULT)
+        ]);
+
+        session()->setFlashdata('sukses', 'Password berhasil diubah.');
+        return redirect()->to('/');
+    }
 }
